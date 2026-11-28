@@ -610,13 +610,9 @@ h1,h2,h3,.room h3,.month h4,.sum b,.rm-big b,.word,.f-top .big,.faq summary,.v-f
 
         <div class="err" id="err"></div>
         <div class="send">
-          <button class="btn main" id="sendWa" type="button">Pošalji upit na WhatsApp</button>
-          <div class="alt">
-            <button class="btn" id="sendViber" type="button">Pošalji na Viber</button>
-            <button class="btn" id="sendCall" type="button">Pozovi</button>
-          </div>
+          <button class="btn main" id="sendUpit" type="button">Pošalji upit</button>
         </div>
-        <details class="preview"><summary>Pogledaj poruku koja će biti poslata</summary><pre id="msg"></pre></details>
+        <details class="preview"><summary>Pogledaj upit</summary><pre id="msg"></pre></details>
       </div>
     </div>
   </div>
@@ -667,7 +663,8 @@ h1,h2,h3,.room h3,.month h4,.sum b,.rm-big b,.word,.f-top .big,.faq summary,.v-f
 
 <script>
 /* ===== Podesiti pre objave ===== */
-const PHONE = '';            // npr. '381641234567' (bez + i razmaka) za Viber, WhatsApp i poziv
+const PHONE = '';
+const UPIT_URL = '';        // adresa servisa na koji stižu upiti (mejl ili aplikacija), kad se izabere            // npr. '381641234567' (bez + i razmaka) za Viber, WhatsApp i poziv
 const IG = 'kosmaj.oasis.house';
 const HOUSE = {lat:44.5594, lon:20.5697};
 const MAX_GUESTS = 8;
@@ -881,9 +878,11 @@ function ready(){
 }
 const copy = async t => { try { await navigator.clipboard.writeText(t); return true; } catch { return false; } };
 const noPhone = () => { toast('Broj telefona još nije unet na sajt'); };
-$('#sendWa').onclick = () => { if (!ready()) return; if (!PHONE) return noPhone(); location.href = `https://wa.me/${PHONE}?text=${encodeURIComponent(message)}`; };
-$('#sendViber').onclick = () => { if (!ready()) return; if (!PHONE) return noPhone(); copy(message); toast('Poruka je kopirana, nalepite je u Viber'); location.href = `viber://chat?number=%2B${PHONE}`; };
-$('#sendCall').onclick = () => { if (!PHONE) return noPhone(); location.href = `tel:+${PHONE}`; };
+$('#sendUpit').onclick = () => {
+  if (!ready()) return;
+  if (!UPIT_URL) return toast('Slanje upita će raditi kada se poveže mejl ili aplikacija');
+  // ovde ide slanje na mejl ili aplikaciju (UPIT_URL), kada vlasnik izabere
+};
 document.querySelectorAll('[data-c]').forEach(a => {
   const k = a.dataset.c;
   if (PHONE) a.href = k==='wa' ? `https://wa.me/${PHONE}` : k==='viber' ? `viber://chat?number=%2B${PHONE}` : `tel:+${PHONE}`;
