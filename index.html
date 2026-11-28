@@ -1,0 +1,832 @@
+<!doctype html>
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kosmaj Oasis House | Kuća za odmor i proslave pod Kosmajem</title>
+<meta name="description" content="Kuća za odmor i manje proslave u Popoviću, ispod Kosmaja. Do 8 gostiju, 35 km od Beograda.">
+<style>
+:root{
+  --paper:#EFE8DA; --paper-2:#E5DCC8; --paper-3:#D9CEB6;
+  --ink:#1F241C; --ink-2:#4A5043; --moss:#2F3B29; --sage:#8A9775; --sage-2:#B9C1A4;
+  --clay:#B4582F; --clay-2:#D9825A; --line:rgba(31,36,28,.16);
+  --serif:"Helvetica Neue", Helvetica, Arial, sans-serif;
+  --sans:"Helvetica Neue", Helvetica, Arial, sans-serif;
+  --mono:"Helvetica Neue", Helvetica, Arial, sans-serif;
+  --hand:"Helvetica Neue", Helvetica, Arial, sans-serif;
+  --pad:clamp(20px,4vw,56px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+::selection{background:var(--clay);color:var(--paper)}
+
+/* film grain */
+body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:100;opacity:.07;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  animation:grain 1.2s steps(4) infinite}
+@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-1%,3%)}}
+
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.04em;text-transform:uppercase}
+.wrap{padding:0 var(--pad);max-width:1440px;margin:0 auto}
+.hand{font-family:var(--hand);font-weight:500}
+
+/* ---------- NAV ---------- */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:calc(14px + env(safe-area-inset-top,0px)) max(var(--pad), env(safe-area-inset-right,0px)) 14px max(var(--pad), env(safe-area-inset-left,0px));transition:background .4s, color .4s}
+nav.solid{background:rgba(239,232,218,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand img{width:42px;height:42px;border-radius:50%;border:1px solid var(--line)}
+.brand b{font-family:var(--serif);font-weight:400;font-size:22px;letter-spacing:-.01em;line-height:1}
+.brand small{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;opacity:.6;margin-top:3px}
+.links{display:flex;gap:28px;font-size:14px}
+.links a{text-decoration:none;position:relative}
+.links a::after{content:"";position:absolute;left:0;right:100%;bottom:-3px;height:1px;background:currentColor;transition:right .3s}
+.links a:hover::after{right:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:12px 20px;border-radius:999px;background:var(--ink);color:var(--paper);font-size:14px;font-weight:500;text-decoration:none;transition:transform .2s, background .2s;white-space:nowrap}
+.btn:hover{background:var(--clay);transform:translateY(-1px)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--paper)}
+.btn .arr{transition:transform .25s}
+.btn:hover .arr{transform:translateX(3px)}
+body.dark-top nav:not(.solid){color:var(--paper)}
+body.dark-top nav:not(.solid) .btn{background:var(--paper);color:var(--ink)}
+body.dark-top nav:not(.solid) .brand img{border-color:rgba(239,232,218,.3)}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;min-height:100vh;padding:130px var(--pad) 90px;display:grid;grid-template-columns:1fr 1.15fr;gap:4vw;align-items:center;overflow:hidden;transition:background 1s,color 1s}
+.hero[data-part="vece"],.hero[data-part="noc"]{background:var(--moss);color:var(--paper)}
+.hero[data-part="vece"] .btn,.hero[data-part="noc"] .btn{background:var(--paper);color:var(--ink)}
+.hero[data-part="vece"] .btn:hover,.hero[data-part="noc"] .btn:hover{background:var(--clay-2)}
+.hero[data-part="vece"] .btn.ghost,.hero[data-part="noc"] .btn.ghost{background:transparent;color:var(--paper);border-color:var(--paper)}
+.hero[data-part="vece"] .btn.ghost:hover,.hero[data-part="noc"] .btn.ghost:hover{background:var(--paper);color:var(--ink)}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(46px,6.4vw,108px);line-height:.88;letter-spacing:-.035em}
+.hero h1 em{font-style:normal;color:var(--clay)}
+.hero[data-part="vece"] h1 em,.hero[data-part="noc"] h1 em{color:var(--clay-2)}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.1em;margin-bottom:-.1em}
+.hero h1 .ln span{display:block;white-space:nowrap;transform:translateY(105%);animation:rise 1.1s cubic-bezier(.2,.7,.1,1) forwards}
+.hero h1 .ln:nth-child(2) span{animation-delay:.12s}
+@keyframes rise{to{transform:none}}
+.hero .lead{max-width:440px;font-size:18px;margin:34px 0 30px;opacity:.85}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+
+.hero-art{position:relative;aspect-ratio:1.25/1;max-height:72vh}
+.arch{position:absolute;right:0;top:0;width:100%;height:86%;border-radius:320px 320px 8px 8px;overflow:hidden;background:var(--paper-3)}
+.arch img{width:100%;height:100%;object-fit:cover;transform:scale(1.04);transition:transform .2s linear}
+.polaroid{position:absolute;left:-7%;bottom:-4%;width:30%;background:#FBF7EE;padding:10px 10px 38px;box-shadow:0 20px 40px -20px rgba(0,0,0,.45);transform:rotate(-6deg);color:var(--ink)}
+.polaroid img{aspect-ratio:4/5;object-fit:cover;width:100%}
+.polaroid .hand{position:absolute;left:12px;bottom:6px;font-size:22px}
+.tape{position:absolute;width:90px;height:26px;background:rgba(217,206,182,.75);top:-12px;left:50%;transform:translateX(-50%) rotate(3deg)}
+.ridge{position:absolute;left:0;right:0;bottom:0;height:160px;pointer-events:none;opacity:.12;z-index:0}
+.hero > *:not(.ridge){position:relative;z-index:1}
+
+/* ---------- ROUTE ---------- */
+.route{padding-top:120px;padding-bottom:90px;border-bottom:1px solid var(--line)}
+.route-head{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:56px}
+h2{font-family:var(--serif);font-weight:400;font-size:clamp(44px,6vw,92px);line-height:.92;letter-spacing:-.03em}
+h2 em{font-style:normal;color:var(--clay)}
+.kicker{display:flex;align-items:center;gap:10px;margin-bottom:22px;color:var(--ink-2)}
+.kicker::before{content:"";width:24px;height:1px;background:currentColor}
+.route-side{justify-self:end;max-width:420px;color:var(--ink-2)}
+.route-side .res{font-family:var(--serif);font-size:30px;line-height:1.1;color:var(--ink);margin-bottom:14px;letter-spacing:-.01em}
+.route-side .res em{color:var(--clay)}
+.route-side .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.route-side .acts .btn{padding:10px 16px;font-size:13px}
+.route-svg{width:100%;height:auto;overflow:visible}
+.route-svg text{font-family:var(--mono);font-size:13px;letter-spacing:.06em;text-transform:uppercase;fill:var(--ink)}
+.route-svg .big{font-family:var(--serif);font-size:54px;letter-spacing:-.02em;text-transform:none}
+
+/* ---------- KUĆA / INDEX ---------- */
+.house{padding-block:130px}
+.house-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:6vw}
+.house-intro p{font-size:19px;max-width:460px;margin-top:28px;color:var(--ink-2)}
+.house-intro p + p{font-size:16px;margin-top:16px}
+.sig{font-family:var(--hand);font-size:30px;color:var(--clay);margin-top:24px;transform:rotate(-2deg);display:inline-block}
+.index{list-style:none;border-top:1px solid var(--ink)}
+.index li{display:grid;grid-template-columns:56px 1fr auto;align-items:baseline;gap:16px;padding:22px 0;border-bottom:1px solid var(--line);cursor:default;transition:padding .35s cubic-bezier(.2,.7,.1,1), color .3s}
+.index li:hover{padding-left:18px}
+.index .n{font-family:var(--mono);font-size:12px;color:var(--ink-2)}
+.index .t{font-family:var(--serif);font-size:clamp(30px,3.4vw,48px);line-height:1;letter-spacing:-.02em}
+.index li:hover .t{font-style:normal;color:var(--clay)}
+.index .d{font-size:14px;color:var(--ink-2);max-width:240px;text-align:right}
+.index .thumb{display:none}
+.peek{position:fixed;left:0;top:0;width:250px;aspect-ratio:3/4;pointer-events:none;z-index:40;opacity:0;transform:translate(-50%,-50%) scale(.85) rotate(-3deg);transition:opacity .25s, transform .35s cubic-bezier(.2,.7,.1,1);box-shadow:0 30px 60px -25px rgba(0,0,0,.5)}
+.peek.on{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(-3deg)}
+.peek img{width:100%;height:100%;object-fit:cover}
+
+/* ---------- STRIP ---------- */
+.strip{display:grid;grid-template-columns:1.1fr .8fr 1fr .7fr;gap:14px;padding:0 var(--pad);align-items:end}
+.strip figure{position:relative;overflow:hidden;background:var(--paper-3)}
+.strip figure img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.1,1)}
+.strip figure:hover img{transform:scale(1.05)}
+.strip figcaption{position:absolute;left:12px;bottom:10px;color:#fff;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.strip .a{aspect-ratio:3/4}.strip .b{aspect-ratio:3/5}.strip .c{aspect-ratio:4/5}.strip .d{aspect-ratio:9/16}
+
+
+/* ---------- O NAMA ---------- */
+.about{padding-block:130px;display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center}
+.about-img{aspect-ratio:4/5;border-radius:18px;overflow:hidden}
+.about-img img{width:100%;height:100%;object-fit:cover}
+.about-tx p{font-size:18px;color:var(--ink-2);max-width:480px;margin-top:22px}
+
+/* ---------- SOBE ---------- */
+.rooms{padding-top:120px;padding-bottom:80px}
+.rooms-head{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:60px}
+.rooms-head p{max-width:360px;color:var(--ink-2)}
+.room{position:sticky;top:calc(96px + var(--i) * 14px);display:grid;grid-template-columns:1.35fr 1fr;height:min(76vh,680px);margin-bottom:48px;border-radius:26px;overflow:hidden;background:#F6F1E6;border:1px solid var(--line);transform-origin:50% 0;will-change:transform;box-shadow:0 -24px 60px -44px rgba(0,0,0,.5)}
+.room.dark{background:var(--moss);color:var(--paper);border-color:transparent}
+.room .ph{position:relative;overflow:hidden}
+.room .ph > img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s cubic-bezier(.2,.7,.1,1)}
+.room:hover .ph > img{transform:scale(1.04)}
+.room .ph .thumb2{position:absolute;left:22px;bottom:22px;width:30%;aspect-ratio:4/3;border-radius:12px;overflow:hidden;border:5px solid rgba(255,255,255,.9);box-shadow:0 20px 40px -20px rgba(0,0,0,.6)}
+.room .ph .thumb2 img{width:100%;height:100%;object-fit:cover}
+.room .tx{padding:40px 44px;display:flex;flex-direction:column}
+.room .top{display:flex;justify-content:space-between;color:var(--ink-2)}
+.room.dark .top{color:var(--sage-2)}
+.room h3{font-family:var(--serif);font-weight:400;font-size:clamp(44px,4.6vw,72px);line-height:.92;letter-spacing:-.025em;margin-top:auto}
+.room h3 em{color:var(--clay)}
+.room.dark h3 em{color:var(--clay-2)}
+.room p{margin-top:18px;font-size:16px;color:var(--ink-2);max-width:400px}
+.room.dark p{color:rgba(239,232,218,.78)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.tags span{font-size:13px;padding:7px 12px;border-radius:999px;border:1px solid var(--line)}
+.room.dark .tags span{border-color:rgba(239,232,218,.25)}
+
+/* ---------- PRILIKE ---------- */
+.occ{padding-top:140px;padding-bottom:120px}
+.occ-head{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:54px}
+.occ-head p{max-width:360px;color:var(--ink-2)}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+.card{position:relative;padding:28px 26px 30px;min-height:340px;display:flex;flex-direction:column;justify-content:space-between;border-right:1px solid var(--line);overflow:hidden;transition:color .4s;z-index:0}
+.card:last-child{border-right:0}
+.card .num{font-family:var(--mono);font-size:12px;color:var(--ink-2);display:flex;justify-content:space-between}
+.card h3{font-family:var(--serif);font-weight:400;font-size:40px;line-height:.95;letter-spacing:-.02em;margin:auto 0 14px}
+.card p{font-size:15px;color:var(--ink-2);max-width:260px}
+.card .go{margin-top:22px;font-size:14px;font-weight:500;display:inline-flex;gap:8px;align-items:center;text-decoration:none;border-bottom:1px solid currentColor;align-self:flex-start;padding-bottom:2px}
+.card::before{content:"";position:absolute;inset:0;background:var(--moss);transform:translateY(101%);transition:transform .55s cubic-bezier(.2,.7,.1,1);z-index:-1}
+.card:hover{color:var(--paper)}
+.card:hover::before{transform:none}
+.card:hover p,.card:hover .num{color:var(--sage-2)}
+.card.feat{background:var(--ink);color:var(--paper)}
+.card.feat .bg{position:absolute;inset:0;z-index:-1}
+.card.feat .bg img{width:100%;height:100%;object-fit:cover;opacity:.55;transition:transform 1.2s, opacity .6s}
+.card.feat:hover .bg img{transform:scale(1.06);opacity:.4}
+.card.feat::before{display:none}
+.card.feat p,.card.feat .num{color:rgba(239,232,218,.85)}
+.badge{display:inline-block;background:var(--clay);color:var(--paper);font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;padding:5px 9px;border-radius:999px;margin-bottom:12px}
+
+/* ---------- REZERVACIJA ---------- */
+.book{background:var(--moss);color:var(--paper);padding:120px 0}
+.book h2 em{color:var(--clay-2)}
+.book .kicker{color:var(--sage-2)}
+.book-head{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:50px}
+.steps{display:flex;gap:22px;color:var(--sage-2)}
+.steps span b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;border:1px solid currentColor;margin-right:8px;font-weight:400}
+.book-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:28px;align-items:start}
+.panel{background:rgba(239,232,218,.05);border:1px solid rgba(239,232,218,.14);border-radius:18px;padding:26px}
+
+.cal-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.cal-top .nav-b{width:38px;height:38px;border-radius:50%;border:1px solid rgba(239,232,218,.3);display:grid;place-items:center;transition:background .2s}
+.cal-top .nav-b:hover{background:rgba(239,232,218,.12)}
+.cal-top .nav-b:disabled{opacity:.25;cursor:default}
+.months{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.month h4{font-family:var(--serif);font-weight:400;font-size:28px;margin-bottom:12px;text-transform:capitalize}
+.grid7{display:grid;grid-template-columns:repeat(7,1fr);gap:3px 0}
+.dow{font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:var(--sage-2);text-align:center;padding-bottom:6px}
+.day{aspect-ratio:1;display:grid;place-items:center;font-size:14px;position:relative;border-radius:10px;transition:background .15s}
+.day:not(:disabled):hover{background:rgba(239,232,218,.14)}
+.day:disabled{opacity:.25;cursor:default}
+.day.wk{color:var(--sage-2)}
+.day.in-range{background:rgba(217,130,90,.22);border-radius:0}
+.day.start,.day.end{background:var(--clay-2);color:var(--ink);font-weight:600}
+.day.start{border-radius:10px 0 0 10px}.day.end{border-radius:0 10px 10px 0}
+.day.start.end{border-radius:10px}
+.day.today::after{content:"";position:absolute;bottom:5px;width:4px;height:4px;border-radius:50%;background:currentColor}
+.cal-foot{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:18px;padding-top:16px;border-top:1px solid rgba(239,232,218,.14);color:var(--sage-2);font-size:14px}
+.cal-foot button{text-decoration:underline;text-underline-offset:3px;color:var(--paper);font-size:14px}
+
+.sum{display:grid;grid-template-columns:1fr 1fr;border:1px solid rgba(239,232,218,.18);border-radius:12px;overflow:hidden;margin-bottom:20px}
+.sum div{padding:14px 16px}
+.sum div + div{border-left:1px solid rgba(239,232,218,.18)}
+.sum small{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--sage-2)}
+.sum b{display:block;font-family:var(--serif);font-weight:400;font-size:26px;line-height:1.15;margin-top:2px}
+.sum .nights{grid-column:1/-1;border-left:0!important;border-top:1px solid rgba(239,232,218,.18);font-size:14px;color:var(--sage-2);padding:10px 16px}
+.row{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid rgba(239,232,218,.12)}
+.row label{font-size:15px}
+.row small{display:block;color:var(--sage-2);font-size:12px}
+.stepper{display:flex;align-items:center;gap:14px}
+.stepper button{width:36px;height:36px;border-radius:50%;border:1px solid rgba(239,232,218,.35);font-size:18px;line-height:1;transition:background .2s}
+.stepper button:hover:not(:disabled){background:rgba(239,232,218,.12)}
+.stepper button:disabled{opacity:.3;cursor:default}
+.stepper output{font-family:var(--serif);font-size:28px;min-width:22px;text-align:center}
+.fld{display:block;margin-top:16px}
+.fld span{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--sage-2);margin-bottom:6px}
+.fld input,.fld select,.fld textarea{width:100%;background:rgba(239,232,218,.06);border:1px solid rgba(239,232,218,.2);border-radius:10px;color:var(--paper);font:inherit;font-size:15px;padding:11px 13px;outline:none;appearance:none}
+.fld select{background-image:linear-gradient(45deg,transparent 50%,var(--sage-2) 50%),linear-gradient(135deg,var(--sage-2) 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px;background-repeat:no-repeat}
+.fld select option{color:var(--ink)}
+.fld textarea{min-height:70px;resize:vertical}
+.fld input:focus,.fld select:focus,.fld textarea:focus{border-color:var(--clay-2)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.send{margin-top:22px;display:grid;gap:10px}
+.send .btn{width:100%;padding:14px 20px;font-size:15px}
+.send .btn.main{background:var(--clay-2);color:var(--ink)}
+.send .btn.main:hover{background:var(--paper)}
+.send .alt{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.send .alt .btn{background:transparent;border:1px solid rgba(239,232,218,.3);color:var(--paper);font-size:13px;padding:11px 8px}
+.send .alt .btn:hover{background:rgba(239,232,218,.12)}
+.hint{font-size:13px;color:var(--sage-2);margin-top:12px}
+.err{color:var(--clay-2);font-size:13px;margin-top:10px;min-height:1em}
+details.preview{margin-top:14px;font-size:13px;color:var(--sage-2)}
+details.preview summary{cursor:pointer}
+details.preview pre{white-space:pre-wrap;font-family:var(--sans);font-size:14px;color:var(--paper);background:rgba(0,0,0,.18);border-radius:10px;padding:12px 14px;margin-top:8px}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,120px);background:var(--ink);color:var(--paper);padding:12px 20px;border-radius:999px;font-size:14px;z-index:90;transition:transform .4s cubic-bezier(.2,.7,.1,1)}
+.toast.on{transform:translate(-50%,0)}
+
+/* ---------- FAQ ---------- */
+.faq{padding-block:130px}
+.faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:6vw}
+.faq details{border-bottom:1px solid var(--line)}
+.faq details:first-child{border-top:1px solid var(--ink)}
+.faq summary{list-style:none;display:flex;justify-content:space-between;gap:20px;align-items:center;padding:24px 0;cursor:pointer;font-family:var(--serif);font-size:clamp(24px,2.4vw,32px);line-height:1.1}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .pl{flex:none;width:34px;height:34px;border:1px solid var(--ink);border-radius:50%;position:relative;transition:transform .35s, background .2s}
+.faq summary .pl::before,.faq summary .pl::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:1px;background:currentColor;transform:translate(-50%,-50%)}
+.faq summary .pl::after{transform:translate(-50%,-50%) rotate(90deg)}
+.faq details[open] summary .pl{transform:rotate(45deg);background:var(--ink);color:var(--paper)}
+.faq .ans{padding:0 60px 26px 0;color:var(--ink-2);max-width:620px}
+.todo{background:rgba(180,88,47,.12);color:var(--clay);padding:1px 6px;border-radius:4px;font-family:var(--mono);font-size:12px}
+
+/* ---------- FOOTER ---------- */
+footer{background:var(--ink);color:var(--paper);padding:100px 0 30px;overflow:hidden}
+.f-top{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:40px;padding-bottom:70px}
+.f-top h4{color:var(--sage-2);margin-bottom:16px;font-weight:400}
+.f-top p,.f-top a{font-size:15px;line-height:1.8;text-decoration:none;opacity:.85}
+.f-top a:hover{opacity:1;color:var(--clay-2)}
+.f-top .big{font-family:var(--serif);font-size:38px;line-height:1;opacity:1;letter-spacing:-.02em}
+.word{font-family:var(--serif);font-size:clamp(44px,7vw,110px);line-height:.9;letter-spacing:-.035em;white-space:nowrap;margin:0 0 26px}
+.word em{color:var(--clay-2)}
+.f-bot{display:flex;justify-content:space-between;gap:20px;border-top:1px solid rgba(239,232,218,.15);padding-top:22px;color:rgba(239,232,218,.55);flex-wrap:wrap}
+
+.rv{opacity:1;transform:none;transition:opacity 1s cubic-bezier(.2,.7,.1,1), transform 1s cubic-bezier(.2,.7,.1,1)}
+.rv.in{opacity:1;transform:none}
+
+
+.route-mini{display:none}
+.swipe-ui{display:none}
+@media (max-width:960px){
+  .route-svg{display:none}
+  .route-mini{display:grid;grid-template-columns:auto 1fr;column-gap:16px;margin-top:10px;padding:24px;border:1px solid var(--line);border-radius:18px;background:#F6F1E6}
+  .rm-row{grid-column:1/-1;display:flex;align-items:center;gap:14px}
+  .rm-dot{width:14px;height:14px;border-radius:50%;background:var(--ink);flex:none}
+  .rm-dot.end{background:var(--clay);box-shadow:0 0 0 6px rgba(180,88,47,.18)}
+  .rm-line{grid-column:1;width:14px;height:90px;display:flex;justify-content:center;position:relative}
+  .rm-line::before{content:"";position:absolute;top:4px;bottom:4px;border-left:2px dashed var(--line)}
+  .rm-line span{position:absolute;top:4px;width:2px;height:0;background:var(--clay);transition:height .2s}
+  .rm-big{grid-column:1/-1;margin-top:18px;padding-top:16px;border-top:1px solid var(--line);display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+  .rm-big b{font-family:var(--serif);font-weight:400;font-size:54px;line-height:1;letter-spacing:-.02em;color:var(--clay)}
+  .rm-big span{color:var(--ink-2)}
+  .stack{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(var(--pad)*-1);padding:0 var(--pad) 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .stack::-webkit-scrollbar{display:none}
+  .room{flex:0 0 86%;scroll-snap-align:center;margin-bottom:0;transform:none!important;filter:none!important}
+  .room .tx{min-height:330px}
+  .swipe-ui{display:flex;justify-content:space-between;margin-top:16px;color:var(--ink-2)}
+  .rooms{padding-bottom:40px}
+  .f-top > div:first-child{grid-column:1/-1}
+}
+@media (max-width:1100px){
+  .book-grid{grid-template-columns:1fr}
+}
+@media (max-width:960px){
+  .about{grid-template-columns:1fr}
+  .rooms-head{flex-direction:column;align-items:start}
+  .room{position:relative;top:0;grid-template-columns:1fr;height:auto;margin-bottom:24px}
+  .room .ph{aspect-ratio:4/3}
+  .room .tx{padding:28px 24px}
+  .room h3{margin-top:30px}
+  .links{display:none}
+  .hero{grid-template-columns:minmax(0,1fr);padding-top:110px}
+  .hero-art{max-height:none}
+  .route-head,.house-grid,.faq-grid{grid-template-columns:1fr}
+  .route-side{justify-self:start}
+  .cards{grid-template-columns:1fr 1fr}
+  .card{border-bottom:1px solid var(--line);min-height:300px}
+  .strip{grid-template-columns:1fr 1fr}
+  .index li{grid-template-columns:40px 1fr 84px;align-items:center}
+  .index .d{display:none}
+  .index .thumb{display:block;width:84px;aspect-ratio:1;object-fit:cover;border-radius:6px}
+  .f-top{grid-template-columns:1fr 1fr}
+  .occ-head,.book-head{flex-direction:column;align-items:start}
+}
+@media (max-width:640px){
+  .hero > div{min-width:0}
+  .hero{min-height:auto;padding-bottom:110px}
+  .hero h1{font-size:clamp(40px,12vw,64px)}
+  .brand span{display:none}
+  .hero-art{margin:10px 0 60px}
+  .arch{height:100%}
+  .polaroid{width:44%;left:-2%;bottom:-18%;padding:7px 7px 30px}
+  .polaroid .hand{font-size:18px;left:9px;bottom:4px}
+  .months{grid-template-columns:1fr}
+  .months{gap:22px}
+  .months .month + .month{padding-top:18px;border-top:1px solid rgba(239,232,218,.14)}
+  .brand small{display:none}
+  nav .btn{padding:10px 16px}
+  .cards{grid-template-columns:1fr}
+  .send .alt{grid-template-columns:1fr}
+  .panel{padding:18px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .hero h1 .ln span{transform:none}
+  .rv{opacity:1;transform:none}
+}
+
+/* Helvetica: bez kurziva, malo jači naslovi */
+em,i{font-style:normal}
+h1,h2,h3,.room h3,.month h4,.sum b,.rm-big b,.word,.f-top .big,.faq summary,.v-for{font-weight:500;letter-spacing:-.03em}
+.hero h1{line-height:.95}
+.hand,.sig{font-weight:500;font-size:inherit}
+.polaroid .hand{font-size:15px;letter-spacing:0}
+.sig{font-size:16px;transform:none}
+.mono{letter-spacing:.06em}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <a class="brand" href="#top">
+    <img src="img/logo.jpg" alt="Kosmaj Oasis House logo">
+    <span><b>Kosmaj Oasis</b><small>kuća za odmor i proslave</small></span>
+  </a>
+  <div class="links">
+    <a href="#o-nama">O nama</a>
+    <a href="#kuca">Kuća</a>
+    <a href="#lokacija">Lokacija</a>
+    <a href="#pitanja">Pitanja</a>
+  </div>
+  <a class="btn" href="#rezervacija">Rezerviši termin</a>
+</nav>
+
+<!-- ================= HERO ================= -->
+<header class="hero" id="top" data-part="dan">
+  <svg class="ridge" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 150 C 120 140, 180 118, 260 120 S 400 96, 470 70 C 520 52, 560 40, 610 44 C 660 48, 690 30, 735 18 C 770 9, 800 14, 838 30 C 880 48, 930 60, 990 74 C 1060 90, 1120 86, 1190 104 C 1260 120, 1340 128, 1440 132 L1440 160 L0 160 Z" fill="currentColor"/>
+  </svg>
+
+  <div>
+    <h1>
+      <span class="ln"><span>Oaza mira</span></span>
+      <span class="ln"><span>pod <em>Kosmajem.</em></span></span>
+    </h1>
+    <p class="lead">Iznajmljujemo celu kuću sa ograđenim dvorištem, za do 8 osoba. Dve spavaće sobe, opremljena kuhinja, pergola, igralište i parking. Popović, 35&nbsp;km od Beograda.</p>
+    <div class="cta">
+      <a class="btn" href="#rezervacija">Proveri slobodne datume <span class="arr">→</span></a>
+      <a class="btn ghost" href="#kuca">Pogledaj kuću</a>
+    </div>
+  </div>
+
+  <div class="hero-art">
+    <div class="arch"><img id="archImg" src="img/kuca.jpg" alt="Kosmaj Oasis House spolja" style="object-position:50% 55%"></div>
+    <div class="polaroid">
+      <span class="tape"></span>
+      <img id="polaImg" src="img/prednji.jpg" alt="Ulaz u kuću sa terasom" style="object-position:50% 50%">
+      <span class="hand">naša kuća</span>
+    </div>
+  </div>
+</header>
+
+<!-- ================= O NAMA ================= -->
+<section class="about wrap" id="o-nama">
+  <div class="about-img rv"><img src="img/dvoriste.jpg" alt="Dvorište sa pergolom" loading="lazy"></div>
+  <div class="about-tx rv">
+    <div class="kicker mono">O nama</div>
+    <h2>Mirno mesto <em>ispod Kosmaja.</em></h2>
+    <p>Kosmaj Oasis House je kuća za odmor u Popoviću, 35 km od Beograda. Izdajemo celu kuću, sa dvorištem, samo za vas i vaše društvo.</p>
+    <p>Dođite na vikend, sa porodicom ili sa prijateljima na manju proslavu. Mi se brinemo da sve bude spremno kad stignete.</p>
+  </div>
+</section>
+
+<!-- ================= SOBE ================= -->
+<section class="rooms wrap" id="kuca">
+  <div class="rooms-head">
+    <div>
+      <div class="kicker mono">Kuća, prostorija po prostorija</div>
+      <h2>Šta vas <em>čeka</em> unutra i napolju.</h2>
+    </div>
+    <p>90 m² u prizemlju i na spratu, plus dvorište od 10 ari. Pogledajte svaki deo kuće.</p>
+  </div>
+  <div class="stack" id="stack">
+    <article class="room " style="--i:0">
+      <div class="ph"><img src="img/boravak.jpg" alt="Dnevni boravak" loading="lazy"><div class="thumb2"><img src="img/boravak2.jpg" alt="" loading="lazy"></div></div>
+      <div class="tx">
+        <div class="top mono"><span>01 / 06</span><span>Unutra</span></div>
+        <h3>Dnevni <em>boravak</em></h3>
+        <p>Prvo što vidite kad uđete. Ceo zid je u staklu, pa je soba puna svetla, a pogled ide pravo na dvorište i Kosmaj.</p>
+        <div class="tags"><span>Velika garnitura na razvlačenje</span><span>TV</span><span>Pogled na dvorište</span></div>
+      </div>
+    </article>
+    <article class="room dark" style="--i:1">
+      <div class="ph"><img src="img/kuhinja.jpg" alt="Kuhinja i trpezarija" loading="lazy"><div class="thumb2"><img src="img/kuhinja2.jpg" alt="" loading="lazy"></div></div>
+      <div class="tx">
+        <div class="top mono"><span>02 / 06</span><span>Unutra</span></div>
+        <h3>Kuhinja i <em>trpezarija</em></h3>
+        <p>Dva stepenika niže od dnevnog boravka. Kuhinja ima sve što treba za pravi ručak, a trpezarijski sto staje za celo društvo.</p>
+        <div class="tags"><span>Potpuno opremljena</span><span>Sto za 8 osoba</span><span>Mašina za veš u ostavi</span></div>
+      </div>
+    </article>
+    <article class="room " style="--i:2">
+      <div class="ph"><img src="img/soba.jpg" alt="Spavaća soba" loading="lazy"><div class="thumb2"><img src="img/rad.jpg" alt="" loading="lazy"></div></div>
+      <div class="tx">
+        <div class="top mono"><span>03 / 06</span><span>Unutra</span></div>
+        <h3>Spavaća <em>soba</em></h3>
+        <p>Na spratu, do nje vode drvene stepenice. Bračni krevet i mali radni sto, ako baš morate da otvorite laptop.</p>
+        <div class="tags"><span>Bračni krevet</span><span>Kutak za rad</span><span>Na spratu</span></div>
+      </div>
+    </article>
+    <article class="room dark" style="--i:3">
+      <div class="ph"><img src="img/decja.jpg" alt="Dečija soba" loading="lazy"><div class="thumb2"><img src="img/decja2.jpg" alt="" loading="lazy"></div></div>
+      <div class="tx">
+        <div class="top mono"><span>04 / 06</span><span>Unutra</span></div>
+        <h3>Dečija <em>soba</em></h3>
+        <p>Soba samo za decu: krevet na sprat, šareni stočić sa stolicama i igračke. Odrasli dole imaju mir.</p>
+        <div class="tags"><span>Krevet na sprat</span><span>Stočić za igru</span><span>Igračke</span></div>
+      </div>
+    </article>
+    <article class="room " style="--i:4">
+      <div class="ph"><img src="img/pergola.jpg" alt="Pergola " loading="lazy"><div class="thumb2"><img src="img/pergola2.jpg" alt="" loading="lazy"></div></div>
+      <div class="tx">
+        <div class="top mono"><span>05 / 06</span><span>Napolju</span></div>
+        <h3><em>Pergola</em></h3>
+        <p>Natkriveno sedenje u dvorištu sa garniturom i stolom. Mesto za jutarnju kafu, roštilj i duge letnje večeri.</p>
+        <div class="tags"><span>Garnitura za sedenje</span><span>Roštilj</span><span>Hlad</span></div>
+      </div>
+    </article>
+    <article class="room dark" style="--i:5">
+      <div class="ph"><img src="img/igraliste.jpg" alt="Dvorište i igralište" loading="lazy"><div class="thumb2"><img src="img/dvoriste.jpg" alt="" loading="lazy"></div></div>
+      <div class="tx">
+        <div class="top mono"><span>06 / 06</span><span>Napolju</span></div>
+        <h3>Dvorište i <em>igralište</em></h3>
+        <p>Plac od 10 ari, ceo ograđen zidanom ogradom. Velika travnata površina, ljuljaška, tuš sa toplom vodom i parking u dvorištu.</p>
+        <div class="tags"><span>10 ari</span><span>Dečije igralište</span><span>Tuš i česma</span><span>Parking za 2 auta</span></div>
+      </div>
+    </article>
+  </div>
+  <div class="swipe-ui"><span class="mono" id="swipeNum">01 / 06</span><span class="mono">povucite za sledeću →</span></div>
+  </section>
+
+<!-- ================= LOKACIJA / RUTA ================= -->
+<section class="route wrap" id="lokacija" aria-label="Koliko ste daleko">
+  <div class="route-head">
+    <div>
+      <div class="kicker mono">Lokacija</div>
+      <h2>Koliko ste <em>daleko</em> od nas?</h2>
+    </div>
+    <div class="route-side">
+      <p class="res" id="routeRes">Računamo put od vas do kuće…</p>
+      <p>Kuća je u Popoviću, ulica Kosmajskog odreda 4, ispod samog Kosmaja.</p>
+      <div class="acts">
+        <button class="btn ghost" id="preciseBtn">Koristi moju tačnu lokaciju</button>
+        <a class="btn" id="mapsBtn" href="https://maps.app.goo.gl/85iCPnctGJtWW3zq6" target="_blank" rel="noopener">Otvori put u mapama ↗</a>
+      </div>
+    </div>
+  </div>
+  <svg class="route-svg" viewBox="0 0 1300 190" aria-hidden="true">
+    <path d="M30 120 C 180 120, 210 40, 360 50 S 520 160, 680 130 S 880 30, 1010 60 S 1180 140, 1270 96" fill="none" stroke="var(--line)" stroke-width="2"/>
+    <path id="roadOn" d="M30 120 C 180 120, 210 40, 360 50 S 520 160, 680 130 S 880 30, 1010 60 S 1180 140, 1270 96" fill="none" stroke="var(--clay)" stroke-width="2.5"/>
+    <circle cx="30" cy="120" r="7" fill="var(--ink)"/>
+    <circle cx="1270" cy="96" r="9" fill="var(--clay)"/>
+    <circle cx="1270" cy="96" r="18" fill="none" stroke="var(--clay)" opacity=".4"/>
+    <g id="car"><circle r="12" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/><path d="M-6 2 h12 l-2 -5 h-8z M-4 4 a1.6 1.6 0 1 0 .01 0 M4 4 a1.6 1.6 0 1 0 .01 0" fill="var(--ink)"/></g>
+    <text x="30" y="160" id="fromTxt">Vi ste ovde</text>
+    <text x="1270" y="150" text-anchor="end">Kosmaj Oasis House</text>
+    <text class="big" x="650" y="40" text-anchor="middle" id="kmTxt"></text>
+  </svg>
+  <div class="route-mini" aria-hidden="true">
+    <div class="rm-row"><span class="rm-dot"></span><span class="mono" id="rmFrom">Vi ste ovde</span></div>
+    <div class="rm-line"><span id="rmFill"></span></div>
+    <div class="rm-row"><span class="rm-dot end"></span><span class="mono">Kosmaj Oasis House</span></div>
+    <div class="rm-big"><b id="rmKm">…</b><span id="rmMin"></span></div>
+  </div>
+</section>
+
+
+
+<!-- ================= REZERVACIJA ================= -->
+<section class="book" id="rezervacija">
+  <div class="wrap">
+    <div class="book-head">
+      <div>
+        <div class="kicker mono">Rezervacija</div>
+        <h2>Izaberite datume<br>i pošaljite <em>upit.</em></h2>
+      </div>
+      <div class="steps mono"><span><b>1</b>Datumi</span><span><b>2</b>Gosti</span><span><b>3</b>Slanje</span></div>
+    </div>
+
+    <div class="book-grid">
+      <div class="panel">
+        <div class="cal-top">
+          <button class="nav-b" id="prev" aria-label="Prethodni mesec">←</button>
+          <span class="mono" id="calHint" style="color:var(--sage-2)">Izaberite dan dolaska</span>
+          <button class="nav-b" id="next" aria-label="Sledeći mesec">→</button>
+        </div>
+        <div class="months" id="months"></div>
+        <div class="cal-foot">
+          <span id="calInfo">Prijava i odjava po dogovoru sa domaćinima.</span>
+          <button id="clear">Poništi datume</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="sum">
+          <div><small>Dolazak</small><b id="sIn">Izaberite</b></div>
+          <div><small>Odlazak</small><b id="sOut">Izaberite</b></div>
+          <div class="nights" id="sNights">Izaberite datume u kalendaru</div>
+        </div>
+
+        <div class="row">
+          <label>Odrasli<small>od 13 godina</small></label>
+          <div class="stepper" data-k="adults"><button data-d="-1" aria-label="Manje">−</button><output>2</output><button data-d="1" aria-label="Više">+</button></div>
+        </div>
+        <div class="row">
+          <label>Deca<small>do 12 godina</small></label>
+          <div class="stepper" data-k="kids"><button data-d="-1" aria-label="Manje">−</button><output>0</output><button data-d="1" aria-label="Više">+</button></div>
+        </div>
+        <p class="hint" id="capHint">Kuća prima najviše 8 osoba.</p>
+
+        <label class="fld"><span>Povod</span>
+          <select id="occ">
+            <option>Vikend odmor</option><option>Rođendan</option><option>Porodično okupljanje</option><option>Doček Nove godine</option><option>Nešto drugo</option>
+          </select></label>
+        <div class="two">
+          <label class="fld"><span>Ime i prezime</span><input id="name" autocomplete="name" placeholder="Vaše ime"></label>
+          <label class="fld"><span>Telefon</span><input id="phone" type="tel" autocomplete="tel" placeholder="06x xxx xxxx"></label>
+        </div>
+        <label class="fld"><span>Napomena (nije obavezno)</span><textarea id="note" placeholder="Npr. dolazimo kasnije, imamo psa, slavimo rođendan…"></textarea></label>
+
+        <div class="err" id="err"></div>
+        <div class="send">
+          <a class="btn main" id="sendIg" href="https://ig.me/m/kosmaj.oasis.house" target="_blank" rel="noopener">Pošalji upit na Instagram <span class="arr">→</span></a>
+          <div class="alt">
+            <button class="btn" id="sendViber">Viber</button>
+            <button class="btn" id="sendWa">WhatsApp</button>
+            <button class="btn" id="sendCall">Pozovi</button>
+          </div>
+        </div>
+        <details class="preview"><summary>Pogledaj poruku koja će biti poslata</summary><pre id="msg"></pre></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="faq wrap" id="pitanja">
+  <div class="faq-grid">
+    <div class="rv">
+      <div class="kicker mono">Pitanja</div>
+      <h2>Ono što nas <em>najčešće</em> pitate.</h2>
+    </div>
+    <div class="rv">
+      <details open><summary>Koliko osoba može da boravi u kući?<span class="pl"></span></summary><div class="ans">Kuća ima 2 spavaće sobe (bračni krevet i krevet na sprat) i garnituru na razvlačenje u dnevnom boravku, ukupno do 8 osoba. Ako vam za proslavu treba još gostiju tokom dana, pišite nam pa ćemo se dogovoriti.</div></details>
+      <details><summary>Gde se tačno nalazi kuća?<span class="pl"></span></summary><div class="ans">U Popoviću, ulica Kosmajskog odreda 4, oko 35 km od Beograda. Gore u odeljku Lokacija možete videti koliko ste udaljeni i otvoriti put u mapama.</div></details>
+      <details><summary>Kolika je cena?<span class="pl"></span></summary><div class="ans">Cena zavisi od termina, broja noćenja i broja gostiju. Pošaljite upit preko rezervacije i javićemo vam tačnu cenu. <span class="todo">dopuniti: cenovnik</span></div></details>
+      <details><summary>Da li možemo da organizujemo proslavu?<span class="pl"></span></summary><div class="ans">Da. Kuća je namenjena i manjim proslavama: rođendanima, porodičnim okupljanjima i dočeku Nove godine.</div></details>
+      <details><summary>Ima li parkinga?<span class="pl"></span></summary><div class="ans">Da, u dvorištu ima mesta za najmanje 2 automobila. Ceo plac je ograđen zidanom ogradom.</div></details>
+      <details><summary>Šta ima u kuhinji?<span class="pl"></span></summary><div class="ans">Kuhinja je potpuno opremljena, a trpezarijski sto prima 8 osoba. U ostavi je i mašina za veš.</div></details>
+      <details><summary>Kada je prijava i odjava?<span class="pl"></span></summary><div class="ans"><span class="todo">dopuniti: vreme prijave i odjave, kućni red</span></div></details>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="wrap">
+    <div class="f-top">
+      <div><p class="big">Dozvolite sebi predah koji zaslužujete.</p></div>
+      <div><h4 class="mono">Adresa</h4><p>Kosmajskog odreda 4<br>Popović, Sopot</p>
+        <a href="https://maps.app.goo.gl/85iCPnctGJtWW3zq6" target="_blank" rel="noopener">Otvori u mapama ↗</a></div>
+      <div><h4 class="mono">Kontakt</h4>
+        <a href="https://www.instagram.com/kosmaj.oasis.house/" target="_blank" rel="noopener">Instagram ↗</a><br>
+        <a href="https://ig.me/m/kosmaj.oasis.house" target="_blank" rel="noopener">Pošalji poruku ↗</a><br>
+        <p><span class="todo" style="background:rgba(217,130,90,.18);color:var(--clay-2)">dopuniti: telefon</span></p></div>
+      <div><h4 class="mono">Stranica</h4>
+        <a href="#o-nama">O nama</a><br><a href="#kuca">Kuća</a><br><a href="#rezervacija">Rezervacija</a><br><a href="#pitanja">Pitanja</a></div>
+    </div>
+    <div class="word">Kosmaj <em>Oasis</em></div>
+    <div class="f-bot mono"><span>© 2026 Kosmaj Oasis House</span><span>Popović · Sopot · Srbija</span></div>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ===== Podesiti pre objave ===== */
+const PHONE = '';            // npr. '381641234567' (bez + i razmaka) za Viber, WhatsApp i poziv
+const IG = 'kosmaj.oasis.house';
+const HOUSE = {lat:44.5594, lon:20.5697};
+const MAX_GUESTS = 8;
+/* =============================== */
+
+const $ = s => document.querySelector(s);
+const pad = n => String(n).padStart(2,'0');
+const toast = t => { const el=$('#toast'); el.textContent=t; el.classList.add('on'); clearTimeout(el._t); el._t=setTimeout(()=>el.classList.remove('on'),2800); };
+
+/* ---- nav ---- */
+const nav = $('#nav');
+addEventListener('scroll', () => nav.classList.toggle('solid', scrollY > 40), {passive:true});
+
+/* ---- tamna tema uveče (po vremenu u Srbiji) ---- */
+const hero = $('.hero');
+(function(){
+  const h = +new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Belgrade',hour:'2-digit',hour12:false}).format(new Date()) % 24;
+  const k = h<6 ? 'noc' : h<18 ? 'dan' : h<21 ? 'vece' : 'noc';
+  hero.dataset.part = k;
+  document.body.classList.toggle('dark-top', k!=='dan');
+})();
+
+/* ---- parallax ---- */
+const archImg = $('#archImg');
+addEventListener('scroll', () => { if (scrollY < innerHeight) archImg.style.transform = `scale(1.04) translateY(${scrollY*0.04}px)`; }, {passive:true});
+
+/* ---- ruta od posetioca do kuće ---- */
+const road = $('#roadOn'), car = $('#car'), kmTxt = $('#kmTxt'), routeSec = $('.route');
+const L = road.getTotalLength();
+let routeKm = 35, routeReady = false;
+function drawRoute(){
+  const r = routeSec.getBoundingClientRect();
+  let p = (innerHeight*0.85 - r.top) / (r.height + innerHeight*0.2);
+  p = Math.max(0, Math.min(1, p));
+  road.setAttribute('stroke-dasharray', `${L*p} ${L}`);
+  const pt = road.getPointAtLength(L*p);
+  car.setAttribute('transform', `translate(${pt.x},${pt.y})`);
+  $('#rmFill').style.height = (p*100)+'%';
+  if (routeReady) kmTxt.textContent = p >= .99 ? 'stigli ste.' : `${Math.round(routeKm*p)} km`;
+}
+addEventListener('scroll', drawRoute, {passive:true}); drawRoute();
+
+const hav = (a,b) => { const R=6371, t=x=>x*Math.PI/180; const dLa=t(b.lat-a.lat), dLo=t(b.lon-a.lon);
+  return 2*R*Math.asin(Math.sqrt(Math.sin(dLa/2)**2 + Math.cos(t(a.lat))*Math.cos(t(b.lat))*Math.sin(dLo/2)**2)); };
+const fmtDur = s => { const m = Math.round(s/60/5)*5; return m < 60 ? `${m} min` : `${Math.floor(m/60)} h ${m%60 ? (m%60)+' min' : ''}`.trim(); };
+
+async function placeName(lat, lon){
+  try {
+    const r = await fetch(`https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lon}&format=json&zoom=12&accept-language=sr-Latn,sr,en`);
+    const d = await r.json(); const a = d.address || {};
+    const n = a.city_district || a.suburb || a.city || a.town || a.village || a.municipality || a.county || null;
+    return n ? n.replace(/^(Gradska opština|Opština|Grad|Gradska opstina)\s+/i,'') : null;
+  } catch { return null; }
+}
+async function showRoute(from, label){
+  let km, dur;
+  try {
+    const r = await fetch(`https://router.project-osrm.org/route/v1/driving/${from.lon},${from.lat};${HOUSE.lon},${HOUSE.lat}?overview=false`);
+    const d = await r.json();
+    km = d.routes[0].distance/1000; dur = d.routes[0].duration;
+  } catch { km = hav(from, HOUSE)*1.3; dur = km/60*3600; }
+  routeKm = Math.max(1, Math.round(km)); routeReady = true;
+  const name = label || 'vaše lokacije';
+  $('#fromTxt').textContent = label || 'Vi ste ovde';
+  $('#rmFrom').textContent = label || 'Vi ste ovde'; $('#rmKm').textContent = routeKm + ' km'; $('#rmMin').textContent = 'oko ' + fmtDur(dur) + ' vožnje';
+  $('#routeRes').innerHTML = routeKm < 3
+    ? `Već ste skoro kod nas.`
+    : `${label ? `<em>${name}</em>` : 'Od vas'} do nas: <em>${routeKm} km</em>, otprilike ${fmtDur(dur)} vožnje.`;
+  $('#mapsBtn').href = `https://www.google.com/maps/dir/?api=1&origin=${from.lat},${from.lon}&destination=${HOUSE.lat},${HOUSE.lon}`;
+  drawRoute();
+}
+// 1) približno po IP adresi, bez pitanja
+fetch('https://ipapi.co/json/').then(r=>r.json()).then(async d => {
+  if (!d.latitude) throw 0;
+  const from = {lat:d.latitude, lon:d.longitude};
+  showRoute(from, (await placeName(from.lat, from.lon)) || d.city);
+}).catch(() => showRoute({lat:44.8125, lon:20.4612}, 'Beograd'));
+// 2) precizno, kada posetilac dozvoli
+$('#preciseBtn').onclick = () => {
+  if (!navigator.geolocation) return toast('Vaš pregledač ne podržava lokaciju');
+  $('#routeRes').textContent = 'Tražim vašu lokaciju…';
+  navigator.geolocation.getCurrentPosition(async p => {
+    const from = {lat:p.coords.latitude, lon:p.coords.longitude};
+    showRoute(from, await placeName(from.lat, from.lon));
+  }, () => { toast('Lokacija nije dozvoljena'); });
+};
+
+/* ---- sobe: kartice se slažu, prethodna se blago smanji ---- */
+const rooms=[...document.querySelectorAll('.room')];
+function stack(){
+  if (innerWidth < 960){ rooms.forEach(r=>r.style.transform=''); return; }
+  rooms.forEach((r,i)=>{
+    const next=rooms[i+1]; if(!next){ r.style.transform=''; return; }
+    const a=r.getBoundingClientRect(), b=next.getBoundingClientRect();
+    const p=Math.max(0,Math.min(1,(a.bottom-b.top)/a.height));
+    r.style.transform=`scale(${1-p*0.06})`; r.style.filter=`brightness(${1-p*0.25})`;
+  });
+}
+addEventListener('scroll',stack,{passive:true});
+const stEl=$('#stack'); stEl.addEventListener('scroll',()=>{ const w=rooms[0].getBoundingClientRect().width+14; const n=Math.min(rooms.length,Math.round(stEl.scrollLeft/w)+1); $('#swipeNum').textContent=String(n).padStart(2,'0')+' / '+String(rooms.length).padStart(2,'0'); },{passive:true}); addEventListener('resize',stack); stack();
+
+/* ---- reveal ---- */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }), {threshold:.12});
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+/* ===== REZERVACIJA ===== */
+const MONTHS = ['januar','februar','mart','april','maj','jun','jul','avgust','septembar','oktobar','novembar','decembar'];
+const DOW = ['pon','uto','sre','čet','pet','sub','ned'];
+const DAYS = ['nedelja','ponedeljak','utorak','sreda','četvrtak','petak','subota'];
+const today = new Date(); today.setHours(0,0,0,0);
+let view = new Date(today.getFullYear(), today.getMonth(), 1);
+let dIn = null, dOut = null;
+const g = {adults:2, kids:0};
+const same = (a,b) => a && b && a.getTime()===b.getTime();
+const short = d => `${d.getDate()}. ${MONTHS[d.getMonth()].slice(0,3)}`;
+const long = d => `${DAYS[d.getDay()]}, ${d.getDate()}. ${MONTHS[d.getMonth()]}`;
+
+function monthEl(y, m){
+  const box = document.createElement('div'); box.className='month';
+  box.innerHTML = `<h4>${MONTHS[m]} ${y}.</h4>`;
+  const grid = document.createElement('div'); grid.className='grid7';
+  DOW.forEach(d => grid.insertAdjacentHTML('beforeend', `<span class="dow">${d}</span>`));
+  const first = (new Date(y,m,1).getDay()+6)%7;
+  for (let i=0;i<first;i++) grid.appendChild(document.createElement('span'));
+  const n = new Date(y,m+1,0).getDate();
+  for (let d=1; d<=n; d++){
+    const dt = new Date(y,m,d), b = document.createElement('button');
+    b.className='day'; b.textContent=d; b.type='button';
+    if (dt < today) b.disabled = true;
+    if ([0,6].includes(dt.getDay())) b.classList.add('wk');
+    if (same(dt,today)) b.classList.add('today');
+    if (same(dt,dIn)) b.classList.add('start');
+    if (same(dt,dOut)) b.classList.add('end');
+    if (dIn && dOut && dt>dIn && dt<dOut) b.classList.add('in-range');
+    b.onclick = () => pick(dt);
+    grid.appendChild(b);
+  }
+  box.appendChild(grid); return box;
+}
+function renderCal(){
+  const m = $('#months'); m.innerHTML='';
+  m.appendChild(monthEl(view.getFullYear(), view.getMonth()));
+  const nx = new Date(view.getFullYear(), view.getMonth()+1, 1);
+  m.appendChild(monthEl(nx.getFullYear(), nx.getMonth()));
+  $('#prev').disabled = view <= new Date(today.getFullYear(), today.getMonth(), 1);
+  $('#calHint').textContent = !dIn ? 'Izaberite dan dolaska' : !dOut ? 'Sada izaberite dan odlaska' : 'Datumi su izabrani';
+}
+function pick(dt){
+  if (!dIn || dOut || dt <= dIn){ dIn = dt; dOut = null; }
+  else dOut = dt;
+  update();
+}
+$('#prev').onclick = () => { view = new Date(view.getFullYear(), view.getMonth()-1, 1); renderCal(); };
+$('#next').onclick = () => { view = new Date(view.getFullYear(), view.getMonth()+1, 1); renderCal(); };
+$('#clear').onclick = () => { dIn = dOut = null; update(); };
+
+document.querySelectorAll('.stepper').forEach(st => {
+  st.querySelectorAll('button').forEach(b => b.onclick = () => {
+    const k = st.dataset.k, nv = g[k] + +b.dataset.d;
+    if (nv < (k==='adults'?1:0) || g.adults + g.kids + +b.dataset.d > MAX_GUESTS) return;
+    g[k] = nv; update();
+  });
+});
+document.querySelectorAll('[data-occ]').forEach(a => a.addEventListener('click', () => { $('#occ').value = a.dataset.occ; update(); }));
+['#occ','#name','#phone','#note'].forEach(s => $(s).addEventListener('input', update));
+
+let message = '';
+function update(){
+  renderCal();
+  $('#sIn').textContent = dIn ? short(dIn) : 'Izaberite';
+  $('#sOut').textContent = dOut ? short(dOut) : 'Izaberite';
+  const n = dIn && dOut ? Math.round((dOut-dIn)/864e5) : 0;
+  $('#sNights').textContent = n ? `${n} ${n===1?'noćenje':n<5?'noćenja':'noćenja'} · ${long(dIn)} do ${long(dOut)}` : (dIn ? 'Izaberite dan odlaska' : 'Izaberite datume u kalendaru');
+  document.querySelectorAll('.stepper').forEach(st => {
+    const k = st.dataset.k; st.querySelector('output').textContent = g[k];
+    st.querySelector('[data-d="-1"]').disabled = g[k] <= (k==='adults'?1:0);
+    st.querySelector('[data-d="1"]').disabled = g.adults + g.kids >= MAX_GUESTS;
+  });
+  const total = g.adults + g.kids;
+  $('#capHint').textContent = total >= MAX_GUESTS ? 'To je maksimalan broj gostiju za kuću.' : `Ukupno ${total} od najviše ${MAX_GUESTS} osoba.`;
+  const lines = ['Zdravo! Zanima me boravak u Kosmaj Oasis House.', ''];
+  if (n) lines.push(`Dolazak: ${long(dIn)}`, `Odlazak: ${long(dOut)} (${n} ${n===1?'noćenje':'noćenja'})`);
+  lines.push(`Gostiju: ${g.adults} ${g.adults===1?'odrasla osoba':g.adults<5?'odrasle osobe':'odraslih'}${g.kids?` i ${g.kids} ${g.kids===1?'dete':'dece'}`:''}`);
+  lines.push(`Povod: ${$('#occ').value}`);
+  const note = $('#note').value.trim(); if (note) lines.push(`Napomena: ${note}`);
+  lines.push('', 'Da li je termin slobodan i kolika je cena?');
+  const nm = $('#name').value.trim(), ph = $('#phone').value.trim();
+  if (nm || ph) lines.push('', [nm, ph].filter(Boolean).join(', '));
+  message = lines.join('\n');
+  $('#msg').textContent = message;
+  $('#err').textContent = '';
+}
+update();
+
+function ready(){
+  if (!dIn || !dOut){ $('#err').textContent = 'Prvo izaberite datum dolaska i odlaska u kalendaru.'; document.querySelector('#months').scrollIntoView({behavior:'smooth', block:'center'}); return false; }
+  return true;
+}
+const copy = async t => { try { await navigator.clipboard.writeText(t); return true; } catch { return false; } };
+const noPhone = () => { toast('Broj telefona još nije unet na sajt'); };
+$('#sendIg').addEventListener('click', e => { if (!ready()) { e.preventDefault(); return; } copy(message); toast('Poruka je kopirana. Nalepite je u Instagram poruku.'); });
+$('#sendViber').onclick = () => { if (!ready()) return; if (!PHONE) return noPhone(); copy(message); location.href = `viber://chat?number=%2B${PHONE}`; toast('Poruka je kopirana, nalepite je u Viber'); };
+$('#sendWa').onclick = () => { if (!ready()) return; if (!PHONE) return noPhone(); location.href = `https://wa.me/${PHONE}?text=${encodeURIComponent(message)}`; };
+$('#sendCall').onclick = () => { if (!PHONE) return noPhone(); location.href = `tel:+${PHONE}`; };
+</script>
+</body>
+</html>
