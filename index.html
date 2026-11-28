@@ -59,10 +59,11 @@ body.dark-top nav:not(.solid) .brand img{border-color:rgba(239,232,218,.3)}
 /* ---------- MENI NA TELEFONU ---------- */
 .nav-r{display:flex;align-items:center;gap:10px}
 .burger{display:none;width:44px;height:44px;border-radius:50%;border:1px solid currentColor;position:relative;flex:none}
-.burger span{position:absolute;left:13px;right:13px;height:1.5px;background:currentColor;transition:transform .35s cubic-bezier(.2,.7,.1,1)}
-.burger span:first-child{top:17px}.burger span:last-child{top:25px}
-body.menu-open .burger span:first-child{transform:translateY(4px) rotate(45deg)}
-body.menu-open .burger span:last-child{transform:translateY(-4px) rotate(-45deg)}
+.burger span{position:absolute;left:13px;right:13px;height:1.5px;background:currentColor;transition:transform .35s cubic-bezier(.2,.7,.1,1), opacity .2s}
+.burger span:nth-child(1){top:15px}.burger span:nth-child(2){top:21px}.burger span:nth-child(3){top:27px}
+body.menu-open .burger span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+body.menu-open .burger span:nth-child(2){opacity:0}
+body.menu-open .burger span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
 .mnav{position:fixed;inset:0;z-index:45;background:var(--moss);color:var(--paper);display:flex;flex-direction:column;justify-content:space-between;padding:calc(110px + env(safe-area-inset-top,0px)) max(var(--pad), env(safe-area-inset-right,0px)) calc(32px + env(safe-area-inset-bottom,0px)) max(var(--pad), env(safe-area-inset-left,0px));transform:translateY(-100%);visibility:hidden;transition:transform .5s cubic-bezier(.2,.7,.1,1), visibility 0s .5s}
 body.menu-open .mnav{transform:none;visibility:visible;transition:transform .5s cubic-bezier(.2,.7,.1,1)}
 .mnav ul{list-style:none;border-top:1px solid rgba(239,232,218,.18)}
@@ -148,8 +149,10 @@ h2 em{font-style:normal;color:var(--clay)}
 
 
 /* ---------- O NAMA ---------- */
-.about{padding-block:130px;display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center}
-.about-img{aspect-ratio:4/5;border-radius:18px;overflow:hidden}
+.about{padding-block:130px;display:grid;grid-template-columns:1fr;gap:48px}
+.about-tx{max-width:760px}
+.about-img{aspect-ratio:16/8;border-radius:18px;overflow:hidden;max-width:100%}
+@media (max-width:640px){.about-img{aspect-ratio:4/3}}
 .about-img img{width:100%;height:100%;object-fit:cover}
 .about-tx p{font-size:18px;color:var(--ink-2);max-width:480px;margin-top:22px}
 
@@ -390,7 +393,7 @@ h1,h2,h3,.room h3,.month h4,.sum b,.rm-big b,.word,.f-top .big,.faq summary,.v-f
   </div>
   <div class="nav-r">
     <a class="btn" href="#rezervacija">Rezerviši termin</a>
-    <button class="burger" id="burger" type="button" aria-label="Otvori meni" aria-expanded="false" aria-controls="mnav"><span></span><span></span></button>
+    <button class="burger" id="burger" type="button" aria-label="Otvori meni" aria-expanded="false" aria-controls="mnav"><span></span><span></span><span></span></button>
   </div>
 </nav>
 <div class="mnav" id="mnav" aria-hidden="true">
@@ -437,20 +440,18 @@ h1,h2,h3,.room h3,.month h4,.sum b,.rm-big b,.word,.f-top .big,.faq summary,.v-f
 
 <!-- ================= O NAMA ================= -->
 <section class="about wrap" id="o-nama">
-  <div class="about-img rv"><img src="img/dvoriste.jpg" alt="Dvorište sa pergolom" loading="lazy"></div>
   <div class="about-tx rv">
-    <div class="kicker mono">O nama</div>
     <h2>Mirno mesto <em>ispod Kosmaja.</em></h2>
     <p>Kosmaj Oasis House je kuća za odmor u Popoviću, 35 km od Beograda. Izdajemo celu kuću, sa dvorištem, samo za vas i vaše društvo.</p>
     <p>Dođite na vikend, sa porodicom ili sa prijateljima na manju proslavu. Mi se brinemo da sve bude spremno kad stignete.</p>
   </div>
+  <div class="about-img rv"><img src="img/dvoriste.jpg" alt="Dvorište sa pergolom" loading="lazy"></div>
 </section>
 
 <!-- ================= SOBE ================= -->
 <section class="rooms wrap" id="kuca">
   <div class="rooms-head">
     <div>
-      <div class="kicker mono">Kuća, prostorija po prostorija</div>
       <h2>Šta vas <em>čeka</em> unutra i napolju.</h2>
     </div>
     <p>90 m² u prizemlju i na spratu, plus dvorište od 10 ari. Pogledajte svaki deo kuće.</p>
@@ -518,7 +519,6 @@ h1,h2,h3,.room h3,.month h4,.sum b,.rm-big b,.word,.f-top .big,.faq summary,.v-f
 <section class="route wrap" id="lokacija" aria-label="Koliko ste daleko">
   <div class="route-head">
     <div>
-      <div class="kicker mono">Lokacija</div>
       <h2>Koliko ste <em>daleko</em> od nas?</h2>
     </div>
     <div class="route-side">
@@ -556,7 +556,6 @@ h1,h2,h3,.room h3,.month h4,.sum b,.rm-big b,.word,.f-top .big,.faq summary,.v-f
   <div class="wrap">
     <div class="book-head">
       <div>
-        <div class="kicker mono">Rezervacija</div>
         <h2>Izaberite datume<br>i pošaljite <em>upit.</em></h2>
       </div>
       <div class="steps mono"><span><b>1</b>Datumi</span><span><b>2</b>Gosti</span><span><b>3</b>Slanje</span></div>
@@ -622,7 +621,6 @@ h1,h2,h3,.room h3,.month h4,.sum b,.rm-big b,.word,.f-top .big,.faq summary,.v-f
 <section class="faq wrap" id="pitanja">
   <div class="faq-grid">
     <div class="rv">
-      <div class="kicker mono">Pitanja</div>
       <h2>Ono što nas <em>najčešće</em> pitate.</h2>
     </div>
     <div class="rv">
