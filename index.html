@@ -55,6 +55,28 @@ body.dark-top nav:not(.solid){color:var(--paper)}
 body.dark-top nav:not(.solid) .btn{background:var(--paper);color:var(--ink)}
 body.dark-top nav:not(.solid) .brand img{border-color:rgba(239,232,218,.3)}
 
+
+/* ---------- MENI NA TELEFONU ---------- */
+.nav-r{display:flex;align-items:center;gap:10px}
+.burger{display:none;width:44px;height:44px;border-radius:50%;border:1px solid currentColor;position:relative;flex:none}
+.burger span{position:absolute;left:13px;right:13px;height:1.5px;background:currentColor;transition:transform .35s cubic-bezier(.2,.7,.1,1)}
+.burger span:first-child{top:17px}.burger span:last-child{top:25px}
+body.menu-open .burger span:first-child{transform:translateY(4px) rotate(45deg)}
+body.menu-open .burger span:last-child{transform:translateY(-4px) rotate(-45deg)}
+.mnav{position:fixed;inset:0;z-index:45;background:var(--moss);color:var(--paper);display:flex;flex-direction:column;justify-content:space-between;padding:calc(110px + env(safe-area-inset-top,0px)) max(var(--pad), env(safe-area-inset-right,0px)) calc(32px + env(safe-area-inset-bottom,0px)) max(var(--pad), env(safe-area-inset-left,0px));transform:translateY(-100%);visibility:hidden;transition:transform .5s cubic-bezier(.2,.7,.1,1), visibility 0s .5s}
+body.menu-open .mnav{transform:none;visibility:visible;transition:transform .5s cubic-bezier(.2,.7,.1,1)}
+.mnav ul{list-style:none;border-top:1px solid rgba(239,232,218,.18)}
+.mnav li a{display:flex;align-items:baseline;gap:16px;padding:16px 0;border-bottom:1px solid rgba(239,232,218,.18);font-size:34px;font-weight:500;letter-spacing:-.02em;text-decoration:none}
+.mnav li a .mono{font-size:11px;color:var(--sage-2)}
+.mnav li a:active{color:var(--clay-2)}
+.mnav-foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--sage-2);font-size:14px}
+.mnav-foot a{color:var(--paper);text-decoration:none}
+body.menu-open{overflow:hidden}
+body.menu-open nav{background:transparent!important;border-color:transparent!important;backdrop-filter:none!important;color:var(--paper)}
+body.menu-open nav .btn{background:var(--paper);color:var(--ink)}
+@media (max-width:960px){ .burger{display:block} }
+@media (min-width:961px){ .mnav{display:none} }
+
 /* ---------- HERO ---------- */
 .hero{position:relative;min-height:100vh;padding:130px var(--pad) 90px;display:grid;grid-template-columns:1fr 1.15fr;gap:4vw;align-items:center;overflow:hidden;transition:background 1s,color 1s}
 .hero[data-part="vece"],.hero[data-part="noc"]{background:var(--moss);color:var(--paper)}
@@ -366,8 +388,24 @@ h1,h2,h3,.room h3,.month h4,.sum b,.rm-big b,.word,.f-top .big,.faq summary,.v-f
     <a href="#lokacija">Lokacija</a>
     <a href="#pitanja">Pitanja</a>
   </div>
-  <a class="btn" href="#rezervacija">Rezerviši termin</a>
+  <div class="nav-r">
+    <a class="btn" href="#rezervacija">Rezerviši termin</a>
+    <button class="burger" id="burger" type="button" aria-label="Otvori meni" aria-expanded="false" aria-controls="mnav"><span></span><span></span></button>
+  </div>
 </nav>
+<div class="mnav" id="mnav" aria-hidden="true">
+  <ul>
+    <li><a href="#o-nama"><span class="mono">01</span>O nama</a></li>
+    <li><a href="#kuca"><span class="mono">02</span>Kuća</a></li>
+    <li><a href="#lokacija"><span class="mono">03</span>Lokacija</a></li>
+    <li><a href="#rezervacija"><span class="mono">04</span>Rezervacija</a></li>
+    <li><a href="#pitanja"><span class="mono">05</span>Pitanja</a></li>
+  </ul>
+  <div class="mnav-foot">
+    <p>Kosmajskog odreda 4, Popović</p>
+    <a href="https://www.instagram.com/kosmaj.oasis.house/" target="_blank" rel="noopener">Instagram ↗</a>
+  </div>
+</div>
 
 <!-- ================= HERO ================= -->
 <header class="hero" id="top" data-part="dan">
@@ -631,6 +669,19 @@ const MAX_GUESTS = 8;
 const $ = s => document.querySelector(s);
 const pad = n => String(n).padStart(2,'0');
 const toast = t => { const el=$('#toast'); el.textContent=t; el.classList.add('on'); clearTimeout(el._t); el._t=setTimeout(()=>el.classList.remove('on'),2800); };
+
+
+/* ---- meni na telefonu ---- */
+const burger=$('#burger'), mnav=$('#mnav');
+function setMenu(open){
+  document.body.classList.toggle('menu-open',open);
+  burger.setAttribute('aria-expanded',open); burger.setAttribute('aria-label',open?'Zatvori meni':'Otvori meni');
+  mnav.setAttribute('aria-hidden',!open);
+}
+burger.addEventListener('click',()=>setMenu(!document.body.classList.contains('menu-open')));
+mnav.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+$('#nav .btn').addEventListener('click',()=>setMenu(false));
+addEventListener('keydown',e=>{ if(e.key==='Escape') setMenu(false); });
 
 /* ---- nav ---- */
 const nav = $('#nav');
