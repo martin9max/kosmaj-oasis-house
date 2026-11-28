@@ -258,7 +258,7 @@ h2 em{font-style:normal;color:var(--clay)}
 .send .btn{width:100%;padding:14px 20px;font-size:15px}
 .send .btn.main{background:var(--clay-2);color:var(--ink)}
 .send .btn.main:hover{background:var(--paper)}
-.send .alt{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.send .alt{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .send .alt .btn{background:transparent;border:1px solid rgba(239,232,218,.3);color:var(--paper);font-size:13px;padding:11px 8px}
 .send .alt .btn:hover{background:rgba(239,232,218,.12)}
 .hint{font-size:13px;color:var(--sage-2);margin-top:12px}
@@ -284,6 +284,13 @@ details.preview pre{white-space:pre-wrap;font-family:var(--sans);font-size:14px;
 .todo{background:rgba(180,88,47,.12);color:var(--clay);padding:1px 6px;border-radius:4px;font-family:var(--mono);font-size:12px}
 
 /* ---------- FOOTER ---------- */
+.contact{list-style:none;display:grid;gap:10px;margin-bottom:10px}
+.contact a{display:inline-flex;align-items:center;gap:10px;opacity:1!important}
+.contact a svg{flex:none;width:34px;height:34px;padding:7px;border-radius:50%;border:1px solid rgba(239,232,218,.25);transition:background .2s,border-color .2s,color .2s}
+.contact a:hover svg{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.contact a.ig svg{background:linear-gradient(45deg,#F9CE34,#EE2A7B 55%,#6228D7);border-color:transparent;color:#fff}
+.contact a.ig:hover svg{color:#fff;filter:brightness(1.1)}
+
 footer{background:var(--ink);color:var(--paper);padding:100px 0 30px;overflow:hidden}
 .f-top{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:40px;padding-bottom:70px}
 .f-top h4{color:var(--sage-2);margin-bottom:16px;font-weight:400}
@@ -359,7 +366,6 @@ footer{background:var(--ink);color:var(--paper);padding:100px 0 30px;overflow:hi
   .brand small{display:none}
   nav .btn{padding:10px 16px}
   .cards{grid-template-columns:1fr}
-  .send .alt{grid-template-columns:1fr}
   .panel{padding:18px}
 }
 @media (prefers-reduced-motion:reduce){
@@ -406,7 +412,7 @@ h1,h2,h3,.room h3,.month h4,.sum b,.rm-big b,.word,.f-top .big,.faq summary,.v-f
   </ul>
   <div class="mnav-foot">
     <p>Kosmajskog odreda 4, Popović</p>
-    <a href="https://www.instagram.com/kosmaj.oasis.house/" target="_blank" rel="noopener">Instagram ↗</a>
+    <a href="https://www.instagram.com/kosmaj.oasis.house/" target="_blank" rel="noopener">Instagram</a>
   </div>
 </div>
 
@@ -423,7 +429,7 @@ h1,h2,h3,.room h3,.month h4,.sum b,.rm-big b,.word,.f-top .big,.faq summary,.v-f
     </h1>
     <p class="lead">Iznajmljujemo celu kuću sa ograđenim dvorištem, za do 8 osoba. Dve spavaće sobe, opremljena kuhinja, pergola, igralište i parking. Popović, 35&nbsp;km od Beograda.</p>
     <div class="cta">
-      <a class="btn" href="#rezervacija">Proveri slobodne datume <span class="arr">→</span></a>
+      <a class="btn" href="#rezervacija">Proveri slobodne datume</a>
       <a class="btn ghost" href="#kuca">Pogledaj kuću</a>
     </div>
   </div>
@@ -512,7 +518,7 @@ h1,h2,h3,.room h3,.month h4,.sum b,.rm-big b,.word,.f-top .big,.faq summary,.v-f
       </div>
     </article>
   </div>
-  <div class="swipe-ui"><span class="mono" id="swipeNum">01 / 06</span><span class="mono">povucite za sledeću →</span></div>
+  <div class="swipe-ui"><span class="mono" id="swipeNum">01 / 06</span><span class="mono">povucite za sledeću</span></div>
   </section>
 
 <!-- ================= LOKACIJA / RUTA ================= -->
@@ -526,7 +532,7 @@ h1,h2,h3,.room h3,.month h4,.sum b,.rm-big b,.word,.f-top .big,.faq summary,.v-f
       <p>Kuća je u Popoviću, ulica Kosmajskog odreda 4, ispod samog Kosmaja.</p>
       <div class="acts">
         <button class="btn ghost" id="preciseBtn">Koristi moju tačnu lokaciju</button>
-        <a class="btn" id="mapsBtn" href="https://maps.app.goo.gl/85iCPnctGJtWW3zq6" target="_blank" rel="noopener">Otvori put u mapama ↗</a>
+        <a class="btn" id="mapsBtn" href="https://maps.app.goo.gl/85iCPnctGJtWW3zq6" target="_blank" rel="noopener">Otvori put u mapama</a>
       </div>
     </div>
   </div>
@@ -564,9 +570,9 @@ h1,h2,h3,.room h3,.month h4,.sum b,.rm-big b,.word,.f-top .big,.faq summary,.v-f
     <div class="book-grid">
       <div class="panel">
         <div class="cal-top">
-          <button class="nav-b" id="prev" aria-label="Prethodni mesec">←</button>
+          <button class="nav-b" id="prev" aria-label="Prethodni mesec"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 2L4 7l5 5"/></svg></button>
           <span class="mono" id="calHint" style="color:var(--sage-2)">Izaberite dan dolaska</span>
-          <button class="nav-b" id="next" aria-label="Sledeći mesec">→</button>
+          <button class="nav-b" id="next" aria-label="Sledeći mesec"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 2l5 5-5 5"/></svg></button>
         </div>
         <div class="months" id="months"></div>
         <div class="cal-foot">
@@ -604,11 +610,10 @@ h1,h2,h3,.room h3,.month h4,.sum b,.rm-big b,.word,.f-top .big,.faq summary,.v-f
 
         <div class="err" id="err"></div>
         <div class="send">
-          <a class="btn main" id="sendIg" href="https://ig.me/m/kosmaj.oasis.house" target="_blank" rel="noopener">Pošalji upit na Instagram <span class="arr">→</span></a>
+          <button class="btn main" id="sendWa" type="button">Pošalji upit na WhatsApp</button>
           <div class="alt">
-            <button class="btn" id="sendViber">Viber</button>
-            <button class="btn" id="sendWa">WhatsApp</button>
-            <button class="btn" id="sendCall">Pozovi</button>
+            <button class="btn" id="sendViber" type="button">Pošalji na Viber</button>
+            <button class="btn" id="sendCall" type="button">Pozovi</button>
           </div>
         </div>
         <details class="preview"><summary>Pogledaj poruku koja će biti poslata</summary><pre id="msg"></pre></details>
@@ -641,11 +646,15 @@ h1,h2,h3,.room h3,.month h4,.sum b,.rm-big b,.word,.f-top .big,.faq summary,.v-f
     <div class="f-top">
       <div><p class="big">Dozvolite sebi predah koji zaslužujete.</p></div>
       <div><h4 class="mono">Adresa</h4><p>Kosmajskog odreda 4<br>Popović, Sopot</p>
-        <a href="https://maps.app.goo.gl/85iCPnctGJtWW3zq6" target="_blank" rel="noopener">Otvori u mapama ↗</a></div>
+        <a href="https://maps.app.goo.gl/85iCPnctGJtWW3zq6" target="_blank" rel="noopener">Otvori u mapama</a></div>
       <div><h4 class="mono">Kontakt</h4>
-        <a href="https://www.instagram.com/kosmaj.oasis.house/" target="_blank" rel="noopener">Instagram ↗</a><br>
-        <a href="https://ig.me/m/kosmaj.oasis.house" target="_blank" rel="noopener">Pošalji poruku ↗</a><br>
-        <p><span class="todo" style="background:rgba(217,130,90,.18);color:var(--clay-2)">dopuniti: telefon</span></p></div>
+        <ul class="contact">
+          <li><a href="#" data-c="wa"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-11.7 7.1L4 20l1.4-4.1A8 8 0 1 1 20 11.5z"/></svg>WhatsApp</a></li>
+          <li><a href="#" data-c="viber"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-11.7 7.1L4 20l1.4-4.1A8 8 0 1 1 20 11.5z"/></svg>Viber</a></li>
+          <li><a href="#" data-c="tel"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>Telefon</a></li>
+          <li><a href="https://www.instagram.com/kosmaj.oasis.house/" target="_blank" rel="noopener" class="ig"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.9" fill="currentColor" stroke="none"/></svg>kosmaj.oasis.house</a></li>
+        </ul>
+        <p><span class="todo" style="background:rgba(217,130,90,.18);color:var(--clay-2)">dopuniti: broj telefona</span></p></div>
       <div><h4 class="mono">Stranica</h4>
         <a href="#o-nama">O nama</a><br><a href="#kuca">Kuća</a><br><a href="#rezervacija">Rezervacija</a><br><a href="#pitanja">Pitanja</a></div>
     </div>
@@ -872,10 +881,14 @@ function ready(){
 }
 const copy = async t => { try { await navigator.clipboard.writeText(t); return true; } catch { return false; } };
 const noPhone = () => { toast('Broj telefona još nije unet na sajt'); };
-$('#sendIg').addEventListener('click', e => { if (!ready()) { e.preventDefault(); return; } copy(message); toast('Poruka je kopirana. Nalepite je u Instagram poruku.'); });
-$('#sendViber').onclick = () => { if (!ready()) return; if (!PHONE) return noPhone(); copy(message); location.href = `viber://chat?number=%2B${PHONE}`; toast('Poruka je kopirana, nalepite je u Viber'); };
 $('#sendWa').onclick = () => { if (!ready()) return; if (!PHONE) return noPhone(); location.href = `https://wa.me/${PHONE}?text=${encodeURIComponent(message)}`; };
+$('#sendViber').onclick = () => { if (!ready()) return; if (!PHONE) return noPhone(); copy(message); toast('Poruka je kopirana, nalepite je u Viber'); location.href = `viber://chat?number=%2B${PHONE}`; };
 $('#sendCall').onclick = () => { if (!PHONE) return noPhone(); location.href = `tel:+${PHONE}`; };
+document.querySelectorAll('[data-c]').forEach(a => {
+  const k = a.dataset.c;
+  if (PHONE) a.href = k==='wa' ? `https://wa.me/${PHONE}` : k==='viber' ? `viber://chat?number=%2B${PHONE}` : `tel:+${PHONE}`;
+  else a.addEventListener('click', e => { e.preventDefault(); noPhone(); });
+});
 </script>
 </body>
 </html>
